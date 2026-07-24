@@ -1,0 +1,27 @@
+{
+  "products": [
+    {
+      "symbol": "MNQ",
+      "product_search_terms": [
+        "MNQ",
+        "Micro E-mini Nasdaq-100"
+      ],
+      "expiration_strategy": "nearest",
+      "enabled": true
+    },
+    {
+      "symbol": "MGC",
+      "product_search_terms": [
+        "MGC",
+        "Micro Gold"
+      ],
+      "expiration_strategy": "nearest",
+      "enabled": true
+    }
+  ],
+  "modes": [
+    "Intraday",
+    "OI",
+    "OI Change"
+  ]
+}

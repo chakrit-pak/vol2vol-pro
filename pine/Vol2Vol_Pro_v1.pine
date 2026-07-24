@@ -1,0 +1,57 @@
+//@version=6
+indicator("Vol2Vol Pro v1", overlay=true, max_labels_count=100)
+
+// Data is synchronized into these inputs by the companion Chrome extension.
+groupData = "Synced Data"
+symbolName = input.string("MNQ", "Data Symbol", group=groupData)
+updatedAt = input.string("Not synced", "Updated At", group=groupData)
+
+intradayCallWall = input.float(0.0, "Intraday Call Wall", group=groupData)
+intradayPutWall  = input.float(0.0, "Intraday Put Wall", group=groupData)
+oiCallWall       = input.float(0.0, "OI Call Wall", group=groupData)
+oiPutWall        = input.float(0.0, "OI Put Wall", group=groupData)
+oiChangeCallWall = input.float(0.0, "OI Change Call Wall", group=groupData)
+oiChangePutWall  = input.float(0.0, "OI Change Put Wall", group=groupData)
+maxPain          = input.float(0.0, "Max Pain", group=groupData)
+intradayPCR      = input.float(0.0, "Intraday Put/Call Ratio", group=groupData)
+oiPCR            = input.float(0.0, "OI Put/Call Ratio", group=groupData)
+
+groupDisplay = "Display"
+showIntraday = input.bool(true, "Show Intraday Walls", group=groupDisplay)
+showOI = input.bool(true, "Show OI Walls", group=groupDisplay)
+showOIChange = input.bool(true, "Show OI Change Walls", group=groupDisplay)
+showMaxPain = input.bool(true, "Show Max Pain", group=groupDisplay)
+showDashboard = input.bool(true, "Show Dashboard", group=groupDisplay)
+
+plot(showIntraday and intradayCallWall > 0 ? intradayCallWall : na, "Intraday Call Wall", color=color.new(color.red, 0), linewidth=2, style=plot.style_linebr)
+plot(showIntraday and intradayPutWall > 0 ? intradayPutWall : na, "Intraday Put Wall", color=color.new(color.green, 0), linewidth=2, style=plot.style_linebr)
+
+plot(showOI and oiCallWall > 0 ? oiCallWall : na, "OI Call Wall", color=color.new(color.orange, 0), linewidth=2, style=plot.style_linebr)
+plot(showOI and oiPutWall > 0 ? oiPutWall : na, "OI Put Wall", color=color.new(color.teal, 0), linewidth=2, style=plot.style_linebr)
+
+plot(showOIChange and oiChangeCallWall > 0 ? oiChangeCallWall : na, "OI Change Call Wall", color=color.new(color.fuchsia, 15), linewidth=1, style=plot.style_linebr)
+plot(showOIChange and oiChangePutWall > 0 ? oiChangePutWall : na, "OI Change Put Wall", color=color.new(color.aqua, 15), linewidth=1, style=plot.style_linebr)
+
+plot(showMaxPain and maxPain > 0 ? maxPain : na, "Max Pain", color=color.new(color.yellow, 0), linewidth=3, style=plot.style_linebr)
+
+var table dashboard = table.new(position.top_right, 2, 9, border_width=1)
+
+if barstate.islast and showDashboard
+    table.cell(dashboard, 0, 0, "Vol2Vol Pro")
+    table.cell(dashboard, 1, 0, symbolName)
+    table.cell(dashboard, 0, 1, "Updated")
+    table.cell(dashboard, 1, 1, updatedAt)
+    table.cell(dashboard, 0, 2, "Intra Call")
+    table.cell(dashboard, 1, 2, str.tostring(intradayCallWall))
+    table.cell(dashboard, 0, 3, "Intra Put")
+    table.cell(dashboard, 1, 3, str.tostring(intradayPutWall))
+    table.cell(dashboard, 0, 4, "OI Call")
+    table.cell(dashboard, 1, 4, str.tostring(oiCallWall))
+    table.cell(dashboard, 0, 5, "OI Put")
+    table.cell(dashboard, 1, 5, str.tostring(oiPutWall))
+    table.cell(dashboard, 0, 6, "Max Pain")
+    table.cell(dashboard, 1, 6, str.tostring(maxPain))
+    table.cell(dashboard, 0, 7, "Intra PCR")
+    table.cell(dashboard, 1, 7, str.tostring(intradayPCR, "#.###"))
+    table.cell(dashboard, 0, 8, "OI PCR")
+    table.cell(dashboard, 1, 8, str.tostring(oiPCR, "#.###"))
